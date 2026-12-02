@@ -19,7 +19,8 @@ rule arriba:
         fusions="{sample}/fusion/arriba/fusions.raw.tsv",
         discarded="{sample}/fusion/arriba/fusions.raw.discarded.tsv",
     log:
-        "log/arriba.{sample}.txt",
+        stdout="log/arriba.{sample}.out",
+        stderr="log/arriba.{sample}.err",
     container:
         containers["arriba"]
     threads: 1
@@ -34,7 +35,7 @@ rule arriba:
             -t {input.known_fusions} \
             -p {input.protein_domains} \
             -o {output.fusions} \
-            -O {output.discarded} 2>{log}
+            -O {output.discarded} > {log.stdout} 2>{log.stderr}
         """
 
 
